@@ -55,6 +55,14 @@
                </columns>
             </TableView>
             <Label fx:id="lblTotales" maxWidth="Infinity" styleClass="resumen" />
+            <Label styleClass="subtitulo" text="Registrar visita" />
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <DatePicker fx:id="dateVisita" prefWidth="190.0" />
+                  <TextField fx:id="txtMotivo" promptText="Motivo (vacunación, revisión...)" HBox.hgrow="ALWAYS" />
+                  <TextField fx:id="txtImporte" prefWidth="170.0" promptText="Importe (€)" />
+               </children>
+            </HBox>
          </children>
          <padding>
             <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
@@ -66,6 +74,7 @@
          <children>
             <Region HBox.hgrow="ALWAYS" />
             <Button fx:id="btnCerrar" onAction="#cerrar" styleClass="boton-secundario" text="Cerrar" />
+            <Button fx:id="btnRegistrar" onAction="#registrarVisita" styleClass="boton-principal" text="Registrar visita" />
          </children>
       </HBox>
    </bottom>
