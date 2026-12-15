@@ -9,6 +9,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -30,6 +31,8 @@ public class PrincipalController {
     private ChoiceBox<String> choiceEspecie;
     @FXML
     private Button btnEliminar;
+    @FXML
+    private Label lblResumen;
 
     private MascotaService servicio = SessionData.getServicio();
 
@@ -45,10 +48,20 @@ public class PrincipalController {
         choiceEspecie.valueProperty().addListener((observable, anterior, nuevo) -> cargarTabla());
         btnEliminar.disableProperty().bind(tabla.getSelectionModel().selectedItemProperty().isNull());
         cargarTabla();
+        actualizarResumen();
     }
 
     private void cargarTabla() {
         tabla.setItems(FXCollections.observableArrayList(servicio.buscar(txtBuscar.getText(), choiceEspecie.getValue())));
+    }
+
+    private void actualizarResumen() {
+        String texto = "";
+        for (String especie : MascotaService.ESPECIES) {
+            texto += especie + ": " + servicio.contarPorEspecie(especie) + "     ";
+        }
+        texto += "Total facturado: " + String.format("%.2f €", servicio.totalFacturado());
+        lblResumen.setText(texto);
     }
 
     @FXML
@@ -61,6 +74,7 @@ public class PrincipalController {
         if (alerta.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
             servicio.eliminarMascota(seleccionada);
             cargarTabla();
+            actualizarResumen();
         }
     }
 }
