@@ -24,6 +24,14 @@
       <VBox spacing="10.0">
          <children>
             <Label styleClass="subtitulo" text="Mascotas de la clínica" />
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <Label text="Buscar:" />
+                  <TextField fx:id="txtBuscar" promptText="Nombre de la mascota" HBox.hgrow="ALWAYS" />
+                  <Label text="Especie:" />
+                  <ChoiceBox fx:id="choiceEspecie" prefWidth="150.0" />
+               </children>
+            </HBox>
             <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
                <columns>
                   <TableColumn fx:id="colNombre" prefWidth="250.0" text="Nombre" />
