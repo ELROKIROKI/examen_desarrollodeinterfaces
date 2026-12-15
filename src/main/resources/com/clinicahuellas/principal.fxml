@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="680.0" prefWidth="1000.0" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.clinicahuellas.controller.PrincipalController">
+   <top>
+      <HBox alignment="CENTER_LEFT" spacing="20.0" styleClass="cabecera">
+         <children>
+            <ImageView fitHeight="64.0" preserveRatio="true">
+               <image>
+                  <Image url="@logo.png" />
+               </image>
+            </ImageView>
+            <Label styleClass="titulo" text="Listado de mascotas" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label styleClass="alumno" text="Samuel Aguilar Gallardo" />
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <VBox spacing="10.0">
+         <children>
+            <Label styleClass="subtitulo" text="Mascotas de la clínica" />
+            <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+               <columns>
+                  <TableColumn fx:id="colNombre" prefWidth="250.0" text="Nombre" />
+                  <TableColumn fx:id="colEspecie" prefWidth="200.0" text="Especie" />
+                  <TableColumn fx:id="colDueno" prefWidth="450.0" text="Dueño" />
+               </columns>
+            </TableView>
+         </children>
+         <padding>
+            <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+         </padding>
+      </VBox>
+   </center>
+</BorderPane>

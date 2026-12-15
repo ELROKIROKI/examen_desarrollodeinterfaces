@@ -1,0 +1,36 @@
+package com.clinicahuellas.controller;
+
+import com.clinicahuellas.model.Mascota;
+import com.clinicahuellas.service.MascotaService;
+import com.clinicahuellas.util.SessionData;
+import javafx.collections.FXCollections;
+import javafx.fxml.FXML;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.cell.PropertyValueFactory;
+
+public class PrincipalController {
+
+    @FXML
+    private TableView<Mascota> tabla;
+    @FXML
+    private TableColumn<Mascota, String> colNombre;
+    @FXML
+    private TableColumn<Mascota, String> colEspecie;
+    @FXML
+    private TableColumn<Mascota, String> colDueno;
+
+    private MascotaService servicio = SessionData.getServicio();
+
+    @FXML
+    public void initialize() {
+        colNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
+        colEspecie.setCellValueFactory(new PropertyValueFactory<>("especie"));
+        colDueno.setCellValueFactory(new PropertyValueFactory<>("nombreDueno"));
+        cargarTabla();
+    }
+
+    private void cargarTabla() {
+        tabla.setItems(FXCollections.observableArrayList(servicio.listar()));
+    }
+}
