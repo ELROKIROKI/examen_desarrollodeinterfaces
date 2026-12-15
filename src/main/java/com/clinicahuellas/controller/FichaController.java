@@ -108,7 +108,12 @@ public class FichaController {
         } else {
             lblUltimaVisita.setText(mascota.getUltimaVisita().toString());
         }
-        lblTotales.setText("Total facturado: " + String.format("%.2f €", mascota.getTotalFacturado()));
+        actualizarTotales();
+    }
+
+    private void actualizarTotales() {
+        lblTotales.setText("Visitas: " + mascota.getNumeroVisitas()
+                + "     Total facturado: " + String.format("%.2f €", mascota.getTotalFacturado()));
     }
 
     private void validar() {
