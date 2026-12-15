@@ -45,4 +45,12 @@
          </padding>
       </VBox>
    </center>
+   <bottom>
+      <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="barra">
+         <children>
+            <Button fx:id="btnEliminar" onAction="#eliminar" styleClass="boton-destacado" text="Eliminar" />
+            <Region HBox.hgrow="ALWAYS" />
+         </children>
+      </HBox>
+   </bottom>
 </BorderPane>

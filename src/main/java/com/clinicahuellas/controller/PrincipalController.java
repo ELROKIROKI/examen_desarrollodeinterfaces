@@ -5,6 +5,9 @@ import com.clinicahuellas.service.MascotaService;
 import com.clinicahuellas.util.SessionData;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -25,6 +28,8 @@ public class PrincipalController {
     private TextField txtBuscar;
     @FXML
     private ChoiceBox<String> choiceEspecie;
+    @FXML
+    private Button btnEliminar;
 
     private MascotaService servicio = SessionData.getServicio();
 
@@ -38,10 +43,24 @@ public class PrincipalController {
         choiceEspecie.setValue("Todas");
         txtBuscar.textProperty().addListener((observable, anterior, nuevo) -> cargarTabla());
         choiceEspecie.valueProperty().addListener((observable, anterior, nuevo) -> cargarTabla());
+        btnEliminar.disableProperty().bind(tabla.getSelectionModel().selectedItemProperty().isNull());
         cargarTabla();
     }
 
     private void cargarTabla() {
         tabla.setItems(FXCollections.observableArrayList(servicio.buscar(txtBuscar.getText(), choiceEspecie.getValue())));
+    }
+
+    @FXML
+    private void eliminar() {
+        Mascota seleccionada = tabla.getSelectionModel().getSelectedItem();
+        Alert alerta = new Alert(Alert.AlertType.CONFIRMATION);
+        alerta.setTitle("Eliminar mascota");
+        alerta.setHeaderText("¿Eliminar a " + seleccionada.getNombre() + "?");
+        alerta.setContentText("Se borrará también su historial de visitas.");
+        if (alerta.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
+            servicio.eliminarMascota(seleccionada);
+            cargarTabla();
+        }
     }
 }
