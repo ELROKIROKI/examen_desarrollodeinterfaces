@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="800.0" prefWidth="1000.0" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.clinicahuellas.controller.FichaController">
+   <top>
+      <HBox alignment="CENTER_LEFT" spacing="20.0" styleClass="cabecera">
+         <children>
+            <ImageView fitHeight="64.0" preserveRatio="true">
+               <image>
+                  <Image url="@logo.png" />
+               </image>
+            </ImageView>
+            <Label styleClass="titulo" text="Ficha de mascota" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label styleClass="alumno" text="Samuel Aguilar Gallardo" />
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <VBox spacing="10.0">
+         <children>
+            <Label styleClass="subtitulo" text="Datos de la mascota" />
+            <GridPane hgap="15.0" vgap="8.0">
+               <columnConstraints>
+                  <ColumnConstraints minWidth="150.0" />
+                  <ColumnConstraints hgrow="ALWAYS" minWidth="250.0" />
+                  <ColumnConstraints minWidth="170.0" />
+                  <ColumnConstraints hgrow="ALWAYS" minWidth="200.0" />
+               </columnConstraints>
+               <children>
+                  <Label styleClass="etiqueta" text="Nombre" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                  <Label fx:id="lblNombre" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                  <Label styleClass="etiqueta" text="Especie" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                  <Label fx:id="lblEspecie" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+                  <Label styleClass="etiqueta" text="Nacimiento" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                  <Label fx:id="lblNacimiento" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <Label styleClass="etiqueta" text="Última visita" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                  <Label fx:id="lblUltimaVisita" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+                  <Label styleClass="etiqueta" text="Dueño" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                  <Label fx:id="lblDueno" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                  <Label styleClass="etiqueta" text="Teléfono" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                  <Label fx:id="lblTelefono" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+               </children>
+            </GridPane>
+            <Label styleClass="subtitulo" text="Historial de visitas" />
+            <TableView fx:id="tablaVisitas" VBox.vgrow="ALWAYS">
+               <columns>
+                  <TableColumn fx:id="colFecha" prefWidth="200.0" text="Fecha" />
+                  <TableColumn fx:id="colMotivo" prefWidth="480.0" text="Motivo" />
+                  <TableColumn fx:id="colImporte" prefWidth="200.0" text="Importe" />
+               </columns>
+            </TableView>
+            <Label fx:id="lblTotales" maxWidth="Infinity" styleClass="resumen" />
+         </children>
+         <padding>
+            <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+         </padding>
+      </VBox>
+   </center>
+   <bottom>
+      <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="barra">
+         <children>
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="btnCerrar" onAction="#cerrar" styleClass="boton-secundario" text="Cerrar" />
+         </children>
+      </HBox>
+   </bottom>
+</BorderPane>

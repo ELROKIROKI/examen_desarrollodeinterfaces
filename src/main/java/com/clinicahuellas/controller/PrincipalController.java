@@ -36,6 +36,8 @@ public class PrincipalController {
     private Button btnEliminar;
     @FXML
     private Label lblResumen;
+    @FXML
+    private Button btnFicha;
 
     private MascotaService servicio = SessionData.getServicio();
 
@@ -50,6 +52,7 @@ public class PrincipalController {
         txtBuscar.textProperty().addListener((observable, anterior, nuevo) -> cargarTabla());
         choiceEspecie.valueProperty().addListener((observable, anterior, nuevo) -> cargarTabla());
         btnEliminar.disableProperty().bind(tabla.getSelectionModel().selectedItemProperty().isNull());
+        btnFicha.disableProperty().bind(tabla.getSelectionModel().selectedItemProperty().isNull());
         cargarTabla();
         actualizarResumen();
     }
@@ -85,6 +88,13 @@ public class PrincipalController {
     private void nuevaMascota() throws IOException {
         Ventanas.abrirModal("alta.fxml", "Alta de mascota", tabla.getScene().getWindow());
         cargarTabla();
+        actualizarResumen();
+    }
+
+    @FXML
+    private void verFicha() throws IOException {
+        SessionData.setMascotaSeleccionada(tabla.getSelectionModel().getSelectedItem());
+        Ventanas.abrirModal("ficha.fxml", "Ficha de mascota", tabla.getScene().getWindow());
         actualizarResumen();
     }
 }

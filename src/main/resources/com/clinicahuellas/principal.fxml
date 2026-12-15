@@ -51,6 +51,7 @@
          <children>
             <Button fx:id="btnEliminar" onAction="#eliminar" styleClass="boton-destacado" text="Eliminar" />
             <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="btnFicha" onAction="#verFicha" styleClass="boton-secundario" text="Ver ficha" />
             <Button onAction="#nuevaMascota" styleClass="boton-principal" text="Nueva mascota" />
          </children>
       </HBox>
