@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="560.0" prefWidth="900.0" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.clinicahuellas.controller.AltaController">
+   <top>
+      <HBox alignment="CENTER_LEFT" spacing="20.0" styleClass="cabecera">
+         <children>
+            <ImageView fitHeight="64.0" preserveRatio="true">
+               <image>
+                  <Image url="@logo.png" />
+               </image>
+            </ImageView>
+            <Label styleClass="titulo" text="Alta de mascota" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label styleClass="alumno" text="Samuel Aguilar Gallardo" />
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <VBox spacing="15.0">
+         <children>
+            <Label styleClass="subtitulo" text="Datos de la mascota" />
+            <GridPane hgap="15.0" vgap="15.0">
+               <columnConstraints>
+                  <ColumnConstraints minWidth="230.0" />
+                  <ColumnConstraints hgrow="ALWAYS" />
+               </columnConstraints>
+               <children>
+                  <Label text="Nombre *" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                  <TextField fx:id="txtNombre" promptText="Ej. Toby" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                  <Label text="Especie *" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                  <ChoiceBox fx:id="choiceEspecie" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <Label text="Fecha de nacimiento" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                  <DatePicker fx:id="dateNacimiento" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                  <Label text="Dueño *" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                  <TextField fx:id="txtDueno" promptText="Nombre del dueño" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                  <Label text="Teléfono" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                  <TextField fx:id="txtTelefono" promptText="Solo números" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+               </children>
+            </GridPane>
+            <Label styleClass="etiqueta" text="* Campos obligatorios" />
+         </children>
+         <padding>
+            <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+         </padding>
+      </VBox>
+   </center>
+   <bottom>
+      <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="barra">
+         <children>
+            <Region HBox.hgrow="ALWAYS" />
+            <Button onAction="#cancelar" styleClass="boton-secundario" text="Cancelar" />
+            <Button fx:id="btnGuardar" onAction="#guardar" styleClass="boton-principal" text="Guardar" />
+         </children>
+      </HBox>
+   </bottom>
+</BorderPane>

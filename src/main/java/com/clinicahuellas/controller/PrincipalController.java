@@ -1,8 +1,11 @@
 package com.clinicahuellas.controller;
 
+import java.io.IOException;
+
 import com.clinicahuellas.model.Mascota;
 import com.clinicahuellas.service.MascotaService;
 import com.clinicahuellas.util.SessionData;
+import com.clinicahuellas.util.Ventanas;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -76,5 +79,12 @@ public class PrincipalController {
             cargarTabla();
             actualizarResumen();
         }
+    }
+
+    @FXML
+    private void nuevaMascota() throws IOException {
+        Ventanas.abrirModal("alta.fxml", "Alta de mascota", tabla.getScene().getWindow());
+        cargarTabla();
+        actualizarResumen();
     }
 }
